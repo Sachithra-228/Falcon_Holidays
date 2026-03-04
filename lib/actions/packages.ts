@@ -1,7 +1,7 @@
 "use server";
 
 import connectDB from "@/lib/db";
-import Package, { IPackage } from "@/lib/models/Package";
+import Package from "@/lib/models/Package";
 import { generateSlug } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -121,8 +121,15 @@ export async function updatePackage(id: string, data: Partial<PackageInput>) {
     revalidatePath("/packages");
     revalidatePath("/");
     revalidatePath("/admin/packages");
-    if (pkg) {
-        revalidatePath(`/packages/${(pkg as IPackage).slug}`);
+    const slug =
+        pkg &&
+        !Array.isArray(pkg) &&
+        "slug" in pkg &&
+        typeof pkg.slug === "string"
+            ? pkg.slug
+            : null;
+    if (slug) {
+        revalidatePath(`/packages/${slug}`);
     }
     return pkg ? JSON.parse(JSON.stringify(pkg)) : null;
 }

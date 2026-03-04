@@ -12,7 +12,12 @@ interface Props {
 
 export default async function EditPackagePage({ params }: Props) {
     const { id } = await params;
-    const pkg = await getPackageById(id);
+    let pkg = null;
+    try {
+        pkg = await getPackageById(id);
+    } catch {
+        notFound();
+    }
 
     if (!pkg) notFound();
 

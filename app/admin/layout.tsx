@@ -1,5 +1,6 @@
-import "../globals.css";
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
     title: {
@@ -8,11 +9,9 @@ export const metadata: Metadata = {
     },
 };
 
-// Admin uses a bare layout (no Navbar/Footer/WhatsApp)
+// Keep admin routes dynamic because they read live database-backed data.
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en">
-            <body className="bg-gray-50">{children}</body>
-        </html>
+        <div className="bg-gray-50 min-h-screen">{children}</div>
     );
 }

@@ -6,13 +6,20 @@ import { Gallery, Accordion } from "./PackageDetailClient";
 import InquiryForm from "./InquiryForm";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
     params: Promise<{ slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const pkg = await getPackageBySlug(slug);
+    let pkg = null;
+    try {
+        pkg = await getPackageBySlug(slug);
+    } catch {
+        return { title: "Package Not Found" };
+    }
     if (!pkg) return { title: "Package Not Found" };
     return {
         title: pkg.title,
@@ -29,7 +36,12 @@ const faqItems = [
 
 export default async function PackageDetailPage({ params }: Props) {
     const { slug } = await params;
-    const pkg = await getPackageBySlug(slug);
+    let pkg = null;
+    try {
+        pkg = await getPackageBySlug(slug);
+    } catch {
+        notFound();
+    }
 
     if (!pkg) notFound();
 

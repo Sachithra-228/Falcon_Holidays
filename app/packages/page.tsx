@@ -5,6 +5,8 @@ import FiltersBar from "@/components/FiltersBar";
 import { Package, SlidersHorizontal } from "lucide-react";
 import type { Metadata } from "next";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
     title: "Travel Packages",
     description: "Explore our curated travel packages to Sri Lanka, Maldives, Dubai, Bali, and beyond. Filter by destination, duration, and budget.",
